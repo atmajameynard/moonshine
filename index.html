@@ -3,30 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Be My Valentine</title>
+    <title>Dear Gloria</title>
     <link rel="stylesheet" href="css/valentine.css" />
   </head>
   <body>
     <div id="valentineQuestion"><b>Will you be my valentine?</b></div>
-    <button class="answerButton" onclick="location.href='thankyou.html'">
-      Yes
-    </button>
-    <button class="answerButton" id="noButton">I no no wanna o(╥﹏╥)o</button>
+  
+    <!-- Wrap buttons in a container -->
+    <div id="buttonsContainer">
+      <button class="answerButton" id="yesButton" onclick="location.href='thankyou.html'">
+        Of Course!
+      </button>
+      <button class="answerButton" id="noButton">Ew.. No!</button>
+    </div>
+  
     <br />
-    <img src="please.png" height="498px" width="150px" alt="cat asking question" class="responsive" />
-
+    <img src="pleasedog-please.gif" height="110px" width="118px" alt="dog begging please" class="responsive" />
+    
     <script>
       document
         .getElementById("noButton")
-        .addEventListener("click", function () {
-          var yesButton = document.querySelector(
-            'button[onclick*="thankyou.html"]'
-          );
-          var currentFontSize = parseInt(
-            window.getComputedStyle(yesButton).fontSize
-          );
-          yesButton.style.fontSize = currentFontSize + 10 + "px"; // Increase font size by 5px
+        .addEventListener("mouseover", function () {
+          var button = document.getElementById("noButton");
+
+          // Get the width and height of the viewport (browser window)
+          var viewportWidth = window.innerWidth;
+          var viewportHeight = window.innerHeight;
+
+          // Get the width and height of the No button
+          var buttonWidth = button.offsetWidth;
+          var buttonHeight = button.offsetHeight;
+
+          // Generate random positions within the viewport boundaries
+          var randomX = Math.random() * (viewportWidth - buttonWidth); // Keep button inside the screen width
+          var randomY = Math.random() * (viewportHeight - buttonHeight); // Keep button inside the screen height
+
+          // Apply the new random positions
+          button.style.left = randomX + "px";
+          button.style.top = randomY + "px";
         });
     </script>
-  </body>
+  </body>  
 </html>

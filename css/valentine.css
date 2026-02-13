@@ -7,7 +7,7 @@ body {
 }
 
 img {
-  height: 400px;
+  height: 220px;
   width: auto;
   padding: 10px;
 }
@@ -36,4 +36,34 @@ img {
   color: #ffe3e1;
   border: 2px solid #ff9494;
   box-shadow: 1px 1px 2px #ffe3e1;
+}
+
+/* Center the question */
+#valentineQuestion {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Container for the buttons, center horizontally */
+#buttonsContainer {
+  display: flex;
+  flex-direction: column;  /* Stack buttons vertically */
+  align-items: center;     /* Center buttons horizontally */
+  margin-top: 20px;        /* Some space from the top */
+  position: relative;      /* For positioning the No button within the container */
+  height: 200px;           /* Height of the container to keep space for buttons */
+}
+
+/* Yes button stays centered, with some margin to the next button */
+#yesButton {
+  margin-bottom: 10px; /* Space between Yes and No button */
+}
+
+/* No button starts below the Yes button, centered horizontally */
+#noButton {
+  position: absolute;    /* Allow it to be moved */
+  top: 50%;              /* Center vertically below the Yes button */
+  left: 50%;             /* Center horizontally */
+  transform: translate(-50%, -50%); /* Fine-tune positioning (offset by button's size) */
+  transition: left 0.1s, top 0.1s;  /* Smooth transition for movement */
 }
